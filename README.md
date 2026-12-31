@@ -6,15 +6,15 @@ English | [中文](README_zh.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![SKILL.md standard](https://img.shields.io/badge/standard-agentskills.io-f59e0b)](https://agentskills.io)
 
-Three SKILL.md files implementing the open [SKILL.md standard](https://agentskills.io/specification). Install on any agent that supports it: Hermes, Claude Code, Codex, Aider.
+Four SKILL.md files implementing the open [SKILL.md standard](https://agentskills.io/specification). Install on any agent that supports it: Hermes, Claude Code, Codex, Aider.
 
 ## Overview
 
-A small, focused library of three skills — `blocks`, `dev-task`, `session-summary` — each written once and installable on any agent that reads `SKILL.md`. No vendor lock-in, no runtime, no dependencies. The repository is the source of truth; everything is plain Markdown plus optional shell scripts.
+A small, focused library of four skills — `blocks`, `dev-task`, `session-summary`, `event-watch` — each written once and installable on any agent that reads `SKILL.md`. No vendor lock-in, no runtime, no dependencies. The repository is the source of truth; everything is plain Markdown plus optional shell scripts.
 
 ## Quickstart
 
-Three steps to install all three skills on any agent:
+Three steps to install all four skills on any agent:
 
 1. **Download the SKILL.md files** — clone the repo (or just download the folders you want):
    ```bash
@@ -44,12 +44,14 @@ Three steps to install all three skills on any agent:
    cp -r ~/agent-skills/skills/agentic/blocks             "$DEST"/
    cp -r ~/agent-skills/skills/productivity/dev-task       "$DEST"/
    cp -r ~/agent-skills/skills/productivity/session-summary "$DEST"/
+   cp -r ~/agent-skills/skills/agentic/event-watch          "$DEST"/
    ```
 
 3. **Restart your agent**, then in chat say one of:
    - `blocks 2x2` / `分块 2x2` → triggers `blocks`
    - `实现 / 开发 / 改代码` → triggers `dev-task`
    - `session summary` / `summarize` → triggers `session-summary`
+   - `实时盯` / `有消息通知我` / `watch for new` → triggers `event-watch`
 
 > 💡 **Don't want to copy manually?** Vercel's [`npx skills add hooooolea/agent-skills`](https://github.com/vercel-labs/skills) CLI handles clone + copy + agent detection for you (50+ agents supported). But it is a wrapper, not a requirement — the SKILL.md open standard works without any tooling.
 
@@ -72,6 +74,8 @@ Three steps to install all three skills on any agent:
 
   ![session-summary: structured .session_summary.md template](assets/session-summary.svg)
 
+- **[event-watch](skills/agentic/event-watch/SKILL.md)** — Wake the agent only when an event actually arrives: a dumb collector appends to a local inbox, a zero-token checker notices new lines, idle cost is zero model tokens. Includes `scripts/inbox-check.sh`.
+
 ## When NOT to use
 
 Per-skill boundaries:
@@ -89,6 +93,10 @@ Per-skill boundaries:
 ### session-summary
 - Session < 30 min, trivial task → skip; end naturally.
 - Task is 1-2 steps → nothing worth summarising.
+
+### event-watch
+- Events arrive constantly → batch on a schedule instead of waking per event.
+- A missed event is unacceptable and the source cannot replay → keep a slow polling fallback.
 
 ## Contributing
 

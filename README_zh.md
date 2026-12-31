@@ -10,7 +10,7 @@
 
 ## 项目概览
 
-一个简洁、聚焦的 skill 库，包含三个 skill：`blocks`、`dev-task`、`session-summary`。每个 skill 只需编写一次，即可被任何能读取 `SKILL.md` 的 agent 安装。无 vendor 锁定、无运行时依赖、无第三方包。仓库即真相之源：纯 Markdown 加可选 shell 脚本。
+一个简洁、聚焦的 skill 库，包含四个 skill：`blocks`、`dev-task`、`session-summary`、`event-watch`。每个 skill 只需编写一次，即可被任何能读取 `SKILL.md` 的 agent 安装。无 vendor 锁定、无运行时依赖、无第三方包。仓库即真相之源：纯 Markdown 加可选 shell 脚本。
 
 ## 快速开始
 
@@ -44,12 +44,14 @@
    cp -r ~/agent-skills/skills/agentic/blocks             "$DEST"/
    cp -r ~/agent-skills/skills/productivity/dev-task       "$DEST"/
    cp -r ~/agent-skills/skills/productivity/session-summary "$DEST"/
+   cp -r ~/agent-skills/skills/agentic/event-watch          "$DEST"/
    ```
 
 3. **重启 agent**，然后在对话里说一句：
    - `分块 2x2` / `blocks 2x2` → 触发 `blocks`
    - `实现` / `开发` / `改代码` → 触发 `dev-task`
    - `session summary` / `summarize` → 触发 `session-summary`
+   - `实时盯` / `有消息通知我` / `watch for new` → 触发 `event-watch`
 
 > 💡 **不想手动复制？** Vercel 的 [`npx skills add hooooolea/agent-skills`](https://github.com/vercel-labs/skills) CLI 自动帮你 git clone + cp + 检测 agent（支持 50+ agents）。但它只是 wrapper，不是必须 — SKILL.md 开放标准不需要任何工具就能跑。
 
@@ -71,6 +73,8 @@
 - **[session-summary](skills/productivity/session-summary/SKILL.md)** — session 结束前存个档，下次接着干。
 
   ![session-summary：结构化 .session_summary.md 模板](assets/session-summary.svg)
+
+- **[event-watch](skills/agentic/event-watch/SKILL.md)** — 有事件才唤醒 agent：收集器把事件追加到本地收件箱，零 token 检查脚本发现新行才唤醒，空闲时不消耗模型。附 `scripts/inbox-check.sh`。
 
 ## 何时不该用
 
