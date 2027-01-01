@@ -6,15 +6,15 @@ English | [中文](README_zh.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![SKILL.md standard](https://img.shields.io/badge/standard-agentskills.io-f59e0b)](https://agentskills.io)
 
-Four SKILL.md files implementing the open [SKILL.md standard](https://agentskills.io/specification). Install on any agent that supports it: Hermes, Claude Code, Codex, Aider.
+Three SKILL.md files implementing the open [SKILL.md standard](https://agentskills.io/specification). Install on any agent that supports it: Hermes, Claude Code, Codex, Aider.
 
 ## Overview
 
-A small, focused library of four skills — `blocks`, `dev-task`, `session-summary`, `event-watch` — each written once and installable on any agent that reads `SKILL.md`. No vendor lock-in, no runtime, no dependencies. The repository is the source of truth; everything is plain Markdown plus optional shell scripts.
+A small, focused library of three skills — `blocks`, `session-summary`, `event-watch` — each written once and installable on any agent that reads `SKILL.md`. No vendor lock-in, no runtime, no dependencies. The repository is the source of truth; everything is plain Markdown plus optional shell scripts.
 
 ## Quickstart
 
-Three steps to install all four skills on any agent:
+Three steps to install all three skills on any agent:
 
 1. **Download the SKILL.md files** — clone the repo (or just download the folders you want):
    ```bash
@@ -42,14 +42,12 @@ Three steps to install all four skills on any agent:
    # DEST=.aider/skills         # Aider (per-repo — run inside your project)
 
    cp -r ~/agent-skills/skills/agentic/blocks             "$DEST"/
-   cp -r ~/agent-skills/skills/productivity/dev-task       "$DEST"/
    cp -r ~/agent-skills/skills/productivity/session-summary "$DEST"/
    cp -r ~/agent-skills/skills/agentic/event-watch          "$DEST"/
    ```
 
 3. **Restart your agent**, then in chat say one of:
    - `blocks 2x2` / `分块 2x2` → triggers `blocks`
-   - `实现 / 开发 / 改代码` → triggers `dev-task`
    - `session summary` / `summarize` → triggers `session-summary`
    - `实时盯` / `有消息通知我` / `watch for new` → triggers `event-watch`
 
@@ -66,9 +64,7 @@ Three steps to install all four skills on any agent:
 
   ![Blocks running: a 2x2 grid of 4 panes with Manager + worker-1..4 coordination](assets/blocks-running.png)
 
-- **[dev-task](skills/productivity/dev-task/SKILL.md)** — Multi-sub-agent development flow (5 phases: decompose → explore → code → review → ship).
 
-  ![dev-task: 5-phase flow — decompose → explore → code → review → ship](assets/dev-task.svg)
 
 - **[session-summary](skills/productivity/session-summary/SKILL.md)** — Save session state at the end so the next one can pick up where you left off.
 
@@ -84,11 +80,6 @@ Per-skill boundaries:
 - 1 task, 1 agent is enough → `"$AGENT_CMD" -q "..."` is faster.
 - Task < 5 min → Manager + N workers overhead is too high.
 - No parallelizable sub-tasks → no reason to spin up N workers.
-
-### dev-task
-- Change < 50 lines (single-file trivial fix) → just edit directly.
-- Not a coding task (research / doc writing) → use ad-hoc prompt or wrap with session-summary.
-- Project lacks a manifest file (package.json / Cargo.toml / go.mod / pom.xml / requirements.txt) → cannot run (skill depends on manifest).
 
 ### session-summary
 - Session < 30 min, trivial task → skip; end naturally.

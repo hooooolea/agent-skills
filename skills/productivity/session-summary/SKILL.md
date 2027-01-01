@@ -81,7 +81,7 @@ Last Agent: Claude Code
 ---
 
 ## Project Overview
-A collection of three open-source SKILL.md files (blocks, dev-task, session-summary)
+A collection of three open-source SKILL.md files (blocks, session-summary, event-watch)
 that install on any AI agent supporting the agentskills.io spec. The repo is
 published at github.com/hooooolea/agent-skills.
 

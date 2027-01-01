@@ -10,7 +10,7 @@
 
 ## 项目概览
 
-一个简洁、聚焦的 skill 库，包含四个 skill：`blocks`、`dev-task`、`session-summary`、`event-watch`。每个 skill 只需编写一次，即可被任何能读取 `SKILL.md` 的 agent 安装。无 vendor 锁定、无运行时依赖、无第三方包。仓库即真相之源：纯 Markdown 加可选 shell 脚本。
+一个简洁、聚焦的 skill 库，包含三个 skill：`blocks`、`session-summary`、`event-watch`。每个 skill 只需编写一次，即可被任何能读取 `SKILL.md` 的 agent 安装。无 vendor 锁定、无运行时依赖、无第三方包。仓库即真相之源：纯 Markdown 加可选 shell 脚本。
 
 ## 快速开始
 
@@ -42,14 +42,12 @@
    # DEST=.aider/skills         # Aider（per-repo — 在项目目录里跑）
 
    cp -r ~/agent-skills/skills/agentic/blocks             "$DEST"/
-   cp -r ~/agent-skills/skills/productivity/dev-task       "$DEST"/
    cp -r ~/agent-skills/skills/productivity/session-summary "$DEST"/
    cp -r ~/agent-skills/skills/agentic/event-watch          "$DEST"/
    ```
 
 3. **重启 agent**，然后在对话里说一句：
    - `分块 2x2` / `blocks 2x2` → 触发 `blocks`
-   - `实现` / `开发` / `改代码` → 触发 `dev-task`
    - `session summary` / `summarize` → 触发 `session-summary`
    - `实时盯` / `有消息通知我` / `watch for new` → 触发 `event-watch`
 
@@ -66,9 +64,7 @@
 
   ![Blocks 跑起来：一个 2x2 网格，4 个 pane 分别跑 Manager + worker-1..4](assets/blocks-running.png)
 
-- **[dev-task](skills/productivity/dev-task/SKILL.md)** — 多子代理开发流（5 阶段：拆任务 → 探索 → 编码 → 审查 → 收尾）。
 
-  ![dev-task：5 阶段流程 — 拆任务 → 探索 → 编码 → 审查 → 收尾](assets/dev-task.svg)
 
 - **[session-summary](skills/productivity/session-summary/SKILL.md)** — session 结束前存个档，下次接着干。
 
@@ -84,11 +80,6 @@
 - 1 个 task 1 个 agent 就够 → 直接用 `"$AGENT_CMD" -q "..."` 更快。
 - task < 5 分钟 → Manager + N workers 的 overhead 太大。
 - 没有可并行的子任务 → 没必要起 N 个 worker。
-
-### dev-task
-- 改动 < 50 行（单文件 trivial fix）→ 直接改。
-- 不是 coding task（调研 / 写文档）→ 用 ad-hoc prompt 或包一层 session-summary。
-- 项目缺少 manifest 文件（package.json / Cargo.toml / go.mod / pom.xml / requirements.txt）→ 跑不起来（skill 强依赖 manifest）。
 
 ### session-summary
 - session < 30 分钟的简单任务 → 不用写，自然结束即可。

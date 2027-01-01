@@ -10,8 +10,6 @@ layout: default
 
 - **blocks** — [SKILL.md](skills/agentic/blocks/SKILL.md) — Run N parallel AI agents in one tmux window (Manager + Workers coordinate multi-step tasks, any N ≥ 1).
   ![Blocks running: a 2x2 grid of 4 panes with Manager + worker-1..4 coordination](assets/blocks-running.png)
-- **dev-task** — [SKILL.md](skills/productivity/dev-task/SKILL.md) — Multi-sub-agent development flow (5 phases: decompose → explore → code → review → ship).
-  ![dev-task: 5-phase flow — decompose → explore → code → review → ship](assets/dev-task.svg)
 - **session-summary** — [SKILL.md](skills/productivity/session-summary/SKILL.md) — Save session state at the end so the next session can pick up where you left off.
   ![session-summary: structured .session_summary.md template](assets/session-summary.svg)
 - **event-watch** — [SKILL.md](skills/agentic/event-watch/SKILL.md) — Wake the agent only when an event arrives; zero model tokens while idle.
@@ -25,7 +23,7 @@ Copy the skills you want into your agent's skills directory, then restart:
 - **Codex** — `~/.codex/skills/<name>/`
 - **Aider** — per-repo `.aider/skills/<name>/`
 
-Install all four (change `DEST` for your agent):
+Install all three (change `DEST` for your agent):
 
 ```bash
 # All agents use flat <name>/SKILL.md layout. Set DEST for your agent:
@@ -35,7 +33,6 @@ DEST=~/.hermes/skills        # Hermes
 # DEST=.aider/skills         # Aider (per-repo — run inside your project)
 
 cp -r skills/agentic/blocks             "$DEST"/
-cp -r skills/productivity/dev-task       "$DEST"/
 cp -r skills/productivity/session-summary "$DEST"/
 cp -r skills/agentic/event-watch          "$DEST"/
 ```
@@ -49,7 +46,6 @@ After spawning blocks, enter the tmux window and press `Ctrl-b` then `?` for all
 ## 技能
 
 - **blocks** — [SKILL.md](skills/agentic/blocks/SKILL.md) — 一个 tmux 窗口跑 N 个并行 AI agent（Manager + Workers 协调多步任务，任意 N ≥ 1）
-- **dev-task** — [SKILL.md](skills/productivity/dev-task/SKILL.md) — 多子代理开发流（5 阶段：拆任务 → 探索 → 编码 → 审查 → 收尾）
 - **session-summary** — [SKILL.md](skills/productivity/session-summary/SKILL.md) — session 结束前存个档，下次接着干
 - **event-watch** — [SKILL.md](skills/agentic/event-watch/SKILL.md) — 有事件才唤醒 agent，空闲零消耗
 
